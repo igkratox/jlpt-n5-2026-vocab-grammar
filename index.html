@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLPT N5 文字・語彙・文法・読解 2026.12 — Mock CBT</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --tx: #111827;
+  --mu: #6b7280;
+  --bd: #d1d5db;
+  --ac: #1d4ed8;
+  --ac-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --sh: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.65;
+}
+ruby { ruby-align: center; }
+rt { font-size: 0.62em; color: #374151; }
+u { text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.hide { display: none !important; }
+.wrap { max-width: 840px; margin: 0 auto; padding: 16px; }
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--bd);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--sh);
+  margin-bottom: 14px;
+}
+.hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; }
+.hero h1 { margin: 4px 0 6px; font-size: 21px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.18); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--ac-soft); color: var(--ac); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-radius: 10px; font-size: 15px; font-weight: 600; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--ac);
+  background: var(--ac); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.sec { background: #fff; color: var(--ac); }
+.btn.ok { background: var(--ok); border-color: var(--ok); }
+.btn.bad { background: var(--bad); border-color: var(--bad); }
+.btn.sm { padding: 7px 12px; font-size: 13px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.stat-box { background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 12px; text-align: center; }
+.stat-val { font-size: 22px; font-weight: 900; color: var(--ac); }
+.stat-lbl { font-size: 12px; font-weight: 700; color: var(--mu); }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1.5px solid var(--bd);
+  padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.timer {
+  font-variant-numeric: tabular-nums; font-weight: 900; font-size: 16px;
+  padding: 4px 10px; border-radius: 8px; background: var(--ac-soft); color: var(--ac);
+}
+.timer.low { background: var(--bad-soft); color: var(--bad); }
+.passage-box {
+  background: #f8fafc; border: 1.5px solid var(--bd); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 14px; font-size: 15px; overflow-x: auto;
+}
+.q-stem { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+.info-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+.info-tbl th, .info-tbl td { border: 1px solid #9ca3af; padding: 6px 8px; text-align: left; vertical-align: top; }
+.info-tbl th { background: #e5e7eb; font-weight: 800; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.opt-btn {
+  padding: 12px 14px; border-radius: 12px; border: 2px solid var(--bd); background: #fff; color: var(--tx);
+  font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px;
+}
+.opt-btn:hover { border-color: var(--ac); background: var(--ac-soft); }
+.opt-btn.sel { border-color: var(--ac); background: var(--ac); color: #fff; }
+.opt-btn.sel rt { color: #e0e7ff; }
+.opt-num {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex: none;
+}
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.pal-btn { padding: 6px 0; border-radius: 8px; border: 1.5px solid var(--bd); background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+.pal-btn.cur { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(29,78,216,0.2); }
+.pal-btn.ans { background: var(--ac-soft); border-color: var(--ac); color: var(--ac); }
+.cert-box { border: 3px double var(--ac); border-radius: 16px; padding: 20px; text-align: center; background: linear-gradient(180deg, #fff, #f8fafc); }
+.rev-item { border: 1.5px solid var(--bd); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.rev-item.ok { border-left: 6px solid var(--ok); }
+.rev-item.bad { border-left: 6px solid var(--bad); }
+.script-box { background: #f8fafc; border: 1px solid var(--bd); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
+.ans-mark { background: #bbf7d0; color: #14532d; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--bd); background: #fff; color: var(--tx); font-size: 13px; font-weight: 700; cursor: pointer; }
+.filter-btn.active { background: var(--ac); border-color: var(--ac); color: #fff; }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-card {
+  background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+}
+@media print { .no-print { display: none !important; } body { background: #fff; } }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startView" class="wrap">
+  <div class="card hero">
+    <span class="pill">2026年12月6日 JLPT N5</span>
+    <h1>JLPT N5 文字・語彙 &amp; 文法・読解 (Part 1 &amp; 2)</h1>
+    <div style="font-size:14px;opacity:.92">
+      Full 43-question CBT mock (Part 1: 21 Qs + Part 2: 22 Qs) with IRT scaled scoring out of <strong>120</strong> calibrated to <strong>15,200 N5 examinees</strong>, plus optional Listening integration for a <strong>180-mark</strong> complete JLPT N5 result!
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="margin-bottom:14px">
+      <label for="stuName">Examinee Name (受験者名)</label>
+      <input id="stuName" placeholder="e.g. Nur / Your Name">
+    </div>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="stat-box">
+        <div class="stat-val">43 Qs</div>
+        <div class="stat-lbl">Part 1 (21) · Part 2 (22)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">38 / 120</div>
+        <div class="stat-lbl">Part 1+2 Pass Mark (60 min)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">15,200</div>
+        <div class="stat-lbl">Calibrated N5 Cohort Size</div>
+      </div>
+    </div>
+    <button class="btn" id="startBtn" style="width:100%">Start Exam (試験開始)</button>
+  </div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div id="examView" class="hide">
+  <div class="topbar no-print">
+    <div>
+      <strong id="topName" style="font-size:14px">Examinee</strong>
+      <div id="topProgress" style="font-size:12px;color:var(--mu)">Q 1 / 43</div>
+    </div>
+    <div class="row">
+      <span id="timerBox" class="timer">60:00</span>
+      <button class="btn bad sm" id="finishBtn">Finish (終了)</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="tag" id="qPartTag">Part 1 · 問題1</span>
+        <span class="tag warn" id="qNumTag">問 1</span>
+      </div>
+      <div id="qInstr" style="font-size:13px;color:var(--mu);margin-bottom:10px"></div>
+      <div id="qPassage" class="passage-box hide"></div>
+      <div id="qStem" class="q-stem"></div>
+      <div class="opts" id="optsWrap"></div>
+
+      <div class="row" style="justify-content:space-between;margin-top:16px">
+        <button class="btn sec" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px">Question Palette (問題一覧 — P1: 1–21 · P2: 22–43)</div>
+      <div class="palette" id="paletteWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ASK LISTENING MODAL -->
+<div id="askListenModal" class="modal-bg hide">
+  <div class="modal-card">
+    <h3 style="margin:0 0 8px">Listening (聴解) কি যুক্ত করবেন?</h3>
+    <p style="font-size:14px;color:var(--mu);margin:0 0 16px">
+      আপনার Part 1 ও Part 2 শেষ হয়েছে! এখন কি <strong>Listening (24 Qs)</strong> পরীক্ষা দিয়ে একসাথে <strong>১৮০ নম্বরের (Total 67 Qs)</strong> রেজাল্ট দেখতে চান, নাকি শুধু Part 1+2 (১২০ নম্বরে) এর রেজাল্ট দেখবেন?
+    </p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn ok" id="goListenBtn">হ্যাঁ, Listening দাও (180-তে Combined Result)</button>
+      <button class="btn sec" id="onlyVgBtn">না, শুধু Part 1 &amp; 2 রেজাল্ট দেখাও (120-তে)</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultView" class="hide wrap">
+  <div class="card cert-box">
+    <div class="tag" style="margin-bottom:8px">JLPT N5 文字・語彙 &amp; 文法・読解 (2026.12) · IRT Report</div>
+    <h2 style="margin:4px 0">Part 1 &amp; 2 Score Certificate</h2>
+    <div id="resName" style="font-size:15px;font-weight:700;color:var(--mu);margin-bottom:14px"></div>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="stat-box">
+        <div class="stat-val" id="resScaled">0 / 120</div>
+        <div class="stat-lbl">Scaled Score (Pass ≥ 38)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resStatus">-</div>
+        <div class="stat-lbl">Sectional Result</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resRaw">0 / 43</div>
+        <div class="stat-lbl">Total Raw Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resRank">-</div>
+        <div class="stat-lbl">Est. Rank / 15,200 Examinees</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="stat-box">
+        <div class="stat-val" id="resP1" style="font-size:19px">0 / 21</div>
+        <div class="stat-lbl">Part 1 (文字・語彙)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resP2" style="font-size:19px">0 / 22</div>
+        <div class="stat-lbl">Part 2 (文法・読解)</div>
+      </div>
+    </div>
+
+    <div id="resSummaryNote" style="font-size:13px;color:var(--mu);margin-bottom:14px"></div>
+
+    <div class="row no-print" style="justify-content:center">
+      <button class="btn ok" id="lateListenBtn">Add Listening Now (180-তে Result)</button>
+      <button class="btn sec" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn" id="retryBtn">Retake Exam</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0;font-size:16px">Answer Review &amp; Explanations (解答・解説)</h3>
+      <div class="filter-bar no-print">
+        <button class="filter-btn active" id="filterAllBtn">সবগুলো (43)</button>
+        <button class="filter-btn" id="filterWrongBtn">শুধু ভুলগুলো (0)</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const EXAM_DATA = {
+  "exam": {
+    "title": "JLPT N5 文字・語彙 & 文法・読解 — 2026年12月",
+    "subtitle": "2026.12.06 JLPT N5 Part 1 (21 Qs) + Part 2 (22 Qs)",
+    "totalQuestions": 43,
+    "part1Count": 21,
+    "part2Count": 22,
+    "cohortSize": 15200,
+    "passingScore": 38,
+    "maxScore": 120,
+    "durationMinutes": 60
+  },
+  "questions": [
+    {
+      "id": "p1_q1",
+      "part": 1,
+      "mondai": 1,
+      "num": 1,
+      "answer": 4,
+      "difficulty": "Easy",
+      "n5PassRate": 0.84,
+      "irt_a": 1.1,
+      "irt_b": -1.35,
+      "stem": "この かばんは <u>二万円</u> でした。",
+      "opts": [
+        "にまんねん",
+        "にせんえん",
+        "にひゃくえん",
+        "にまんえん"
+      ],
+      "clue": "にまんえん",
+      "askedBn": "<u>二万円</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'二万' = にまん এবং '円' = えん। একসাথে 'にまんえん' (২০,০০০ ইয়েন)। 'にまんねん' (১ নম্বর) ভুল — 'ねん' মানে বছর।"
+    },
+    {
+      "id": "p1_q2",
+      "part": 1,
+      "mondai": 1,
+      "num": 2,
+      "answer": 4,
+      "difficulty": "Easy",
+      "n5PassRate": 0.86,
+      "irt_a": 1.05,
+      "irt_b": -1.45,
+      "stem": "あそこに あたらしい <u>店</u>が あります。",
+      "opts": [
+        "いえ",
+        "まち",
+        "へや",
+        "みせ"
+      ],
+      "clue": "みせ",
+      "askedBn": "<u>店</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'店' মানে দোকান, পঠন 'みせ' (৪ নম্বর)। 'いえ' (家), 'まち' (町), 'へや' (部屋) আলাদা কানজি।"
+    },
+    {
+      "id": "p1_q3",
+      "part": 1,
+      "mondai": 1,
+      "num": 3,
+      "answer": 1,
+      "difficulty": "Easy",
+      "n5PassRate": 0.85,
+      "irt_a": 1.05,
+      "irt_b": -1.4,
+      "stem": "いっしょに <u>外</u>へ いきましょう。",
+      "opts": [
+        "そと",
+        "うえ",
+        "なか",
+        "した"
+      ],
+      "clue": "そと",
+      "askedBn": "<u>外</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'外' মানে বাইরে, পঠন 'そと' (১ নম্বর)। 'うえ' (上), 'なか' (中), 'した' (下)।"
+    },
+    {
+      "id": "p1_q4",
+      "part": 1,
+      "mondai": 1,
+      "num": 4,
+      "answer": 2,
+      "difficulty": "Medium",
+      "n5PassRate": 0.66,
+      "irt_a": 1.2,
+      "irt_b": -0.5,
+      "stem": "きょうは ひとが <u>少ない</u> です。",
+      "opts": [
+        "ちいさい",
+        "すくない",
+        "はやい",
+        "みじかい"
+      ],
+      "clue": "すくない",
+      "askedBn": "<u>少ない</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'少ない' মানে কম/অল্প, পঠন 'すくない' (২ নম্বর)। 'ちいさい' হলো '小さい' — দেখতে কাছাকাছি হওয়ায় অনেকেই গুলিয়ে ফেলে।"
+    },
+    {
+      "id": "p1_q5",
+      "part": 1,
+      "mondai": 1,
+      "num": 5,
+      "answer": 3,
+      "difficulty": "Easy",
+      "n5PassRate": 0.89,
+      "irt_a": 1.05,
+      "irt_b": -1.65,
+      "stem": "こうえんで <u>犬</u>と あそびました。",
+      "opts": [
+        "とり",
+        "ねこ",
+        "いぬ",
+        "さかな"
+      ],
+      "clue": "いぬ",
+      "askedBn": "<u>犬</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'犬' মানে কুকুর, পঠন 'いぬ' (৩ নম্বর)।"
+    },
+    {
+      "id": "p1_q6",
+      "part": 1,
+      "mondai": 1,
+      "num": 6,
+      "answer": 3,
+      "difficulty": "Medium",
+      "n5PassRate": 0.62,
+      "irt_a": 1.25,
+      "irt_b": -0.38,
+      "stem": "りんごを <u>半分</u> たべました。",
+      "opts": [
+        "はんふん",
+        "ほんぶん",
+        "はんぶん",
+        "ほんふん"
+      ],
+      "clue": "はんぶん",
+      "askedBn": "<u>半分</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'半分' মানে অর্ধেক, পঠন 'はんぶん' (৩ নম্বর — dakuten সহ ぶん)। ১ নম্বর 'はんふん'-এ dakuten নেই, তাই ভুল।"
+    },
+    {
+      "id": "p1_q7",
+      "part": 1,
+      "mondai": 1,
+      "num": 7,
+      "answer": 2,
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.52,
+      "irt_a": 1.3,
+      "irt_b": 0.08,
+      "stem": "らいげつ あかちゃんが <u>生まれます</u>。",
+      "opts": [
+        "いきれます",
+        "うまれます",
+        "はれます",
+        "なれます"
+      ],
+      "clue": "うまれます",
+      "askedBn": "<u>生まれます</u>-এর সঠিক হিরাগানা পঠন কোনটি?",
+      "explanationBn": "'生まれる' মানে জন্ম নেওয়া — পঠন 'うまれます' (২ নম্বর)। '生' কানজির অনেক পঠন (いきる, なま, せい) থাকায় N5-এ এটি কঠিন প্রশ্ন।"
+    },
+    {
+      "id": "p1_q8",
+      "part": 1,
+      "mondai": 2,
+      "num": 8,
+      "answer": 1,
+      "difficulty": "Easy",
+      "n5PassRate": 0.87,
+      "irt_a": 1.05,
+      "irt_b": -1.5,
+      "stem": "あそこに <u>おとこのひと</u>が います。",
+      "opts": [
+        "男の人",
+        "女の人",
+        "大人",
+        "外人"
+      ],
+      "clue": "男の人",
+      "askedBn": "<u>おとこのひと</u>-এর সঠিক কানজি কোনটি?",
+      "explanationBn": "'おとこのひと' = পুরুষ মানুষ = '男の人' (১ নম্বর)। ২ নম্বর '女の人' (মহিলা), ৩ নম্বর '大人' (প্রাপ্তবয়স্ক)।"
+    },
+    {
+      "id": "p1_q9",
+      "part": 1,
+      "mondai": 2,
+      "num": 9,
+      "answer": 3,
+      "difficulty": "Medium",
+      "n5PassRate": 0.68,
+      "irt_a": 1.2,
+      "irt_b": -0.58,
+      "stem": "どうぞ <u>たって</u> ください。",
+      "opts": [
+        "行って",
+        "作って",
+        "立って",
+        "待って"
+      ],
+      "clue": "立って",
+      "askedBn": "<u>たって</u>-এর সঠিক কানজি কোনটি?",
+      "explanationBn": "'立つ (たつ)' মানে দাঁড়ানো, তাই 'たって' = '立って' (৩ নম্বর)। ১ নম্বর '行って' (いって), ৪ নম্বর '待って' (まって)।"
+    },
+    {
+      "id": "p1_q10",
+      "part": 1,
+      "mondai": 2,
+      "num": 10,
+      "answer": 4,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.74,
+      "irt_a": 1.15,
+      "irt_b": -0.85,
+      "stem": "<u>こんしゅう</u>の どようびは ひまです。",
+      "opts": [
+        "今月",
+        "先週",
+        "来週",
+        "今週"
+      ],
+      "clue": "今週",
+      "askedBn": "<u>こんしゅう</u>-এর সঠিক কানজি কোনটি?",
+      "explanationBn": "'こんしゅう' মানে এই সপ্তাহ = '今週' (৪ নম্বর)। '今月' হলো এই মাস (こんげつ)।"
+    },
+    {
+      "id": "p1_q11",
+      "part": 1,
+      "mondai": 2,
+      "num": 11,
+      "answer": 1,
+      "difficulty": "Medium",
+      "n5PassRate": 0.64,
+      "irt_a": 1.2,
+      "irt_b": -0.45,
+      "stem": "えきの <u>ひがしぐち</u>で まちましょう。",
+      "opts": [
+        "東口",
+        "西口",
+        "南口",
+        "北口"
+      ],
+      "clue": "東口",
+      "askedBn": "<u>ひがしぐち</u>-এর সঠিক কানজি কোনটি?",
+      "explanationBn": "'ひがし' = পূর্ব (東) এবং 'ぐち' = গেট/মুখ (口)। তাই '東口' (১ নম্বর) সঠিক।"
+    },
+    {
+      "id": "p1_q12",
+      "part": 1,
+      "mondai": 2,
+      "num": 12,
+      "answer": 2,
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.55,
+      "irt_a": 1.3,
+      "irt_b": -0.05,
+      "stem": "まいあさ <u>しんぶん</u>を よみます。",
+      "opts": [
+        "新間",
+        "新聞",
+        "親聞",
+        "新問"
+      ],
+      "clue": "新聞",
+      "askedBn": "<u>しんぶん</u>-এর সঠিক কানজি কোনটি?",
+      "explanationBn": "'しんぶん' (সংবাদপত্র) = '新聞' (২ নম্বর)। ১, ৩, ৪ নম্বরে '間/親/問' দিয়ে কাছাকাছি দেখতে ভুল কানজি দেওয়া হয়েছে।"
+    },
+    {
+      "id": "p1_q13",
+      "part": 1,
+      "mondai": 3,
+      "num": 13,
+      "answer": 1,
+      "difficulty": "Easy",
+      "n5PassRate": 0.82,
+      "irt_a": 1.1,
+      "irt_b": -1.25,
+      "stem": "<ruby>暑<rt>あつ</rt></ruby>いですから、エアコンを （　　）。",
+      "opts": [
+        "つけましょう",
+        "しめましょう",
+        "あけましょう",
+        "おりましょう"
+      ],
+      "clue": "つけましょう",
+      "askedBn": "গরম লাগছে — এসি (エアコン) কী করব?",
+      "explanationBn": "এসি/লাইট চালু করতে 'つける' (つけましょう = ১ নম্বর) বসে। জানালা/দরজা খুলতে বা বন্ধ করতে 'あける/しめる' বসে।"
+    },
+    {
+      "id": "p1_q14",
+      "part": 1,
+      "mondai": 3,
+      "num": 14,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.63,
+      "irt_a": 1.25,
+      "irt_b": -0.42,
+      "stem": "<ruby>日本人<rt>にほんじん</rt></ruby>の <ruby>友達<rt>ともだち</rt></ruby>に <ruby>日本語<rt>にほんご</rt></ruby>を （　　）。",
+      "opts": [
+        "おしえました",
+        "かりました",
+        "かしました",
+        "ならいました"
+      ],
+      "clue": "ならいました",
+      "askedBn": "জাপানি বন্ধুর কাছ থেকে জাপানি ভাষা কী করেছি?",
+      "explanationBn": "কারো কাছ থেকে শিখতে '〜に 〜を ならいます' (ならいました = ৪ নম্বর) বসে। 'おしえました' হলে আমি বন্ধুকে শিখিয়েছি বোঝাত।"
+    },
+    {
+      "id": "p1_q15",
+      "part": 1,
+      "mondai": 3,
+      "num": 15,
+      "answer": 1,
+      "difficulty": "Easy",
+      "n5PassRate": 0.88,
+      "irt_a": 1.05,
+      "irt_b": -1.6,
+      "stem": "<ruby>頭<rt>あたま</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>いですから、（　　）を <ruby>飲<rt>の</rt></ruby>みました。",
+      "opts": [
+        "くすり",
+        "お茶",
+        "みず",
+        "ジュース"
+      ],
+      "clue": "くすり",
+      "askedBn": "মাথাব্যথা করছে, তাই কী খেয়েছি/পান করেছি?",
+      "explanationBn": "মাথাব্যথার জন্য ওষুধ ('くすり' = ১ নম্বর) খাওয়া হয়। জাপানিতে ওষুধের সাথে '飲む (のみます)' বসে।"
+    },
+    {
+      "id": "p1_q16",
+      "part": 1,
+      "mondai": 3,
+      "num": 16,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.59,
+      "irt_a": 1.25,
+      "irt_b": -0.25,
+      "stem": "<ruby>今<rt>いま</rt></ruby>は お<ruby>腹<rt>なか</rt></ruby>が いっぱいだから、ご<ruby>飯<rt>はん</rt></ruby>は （　　）。",
+      "opts": [
+        "ありません",
+        "しません",
+        "なりません",
+        "<ruby>要<rt>い</rt></ruby>りません"
+      ],
+      "clue": "要りません",
+      "askedBn": "পেট ভরা, তাই ভাত/খাবার — কী বলব?",
+      "explanationBn": "দরকার নেই বোঝাতে '要りません (いりません = ৪ নম্বর)' বসে। অনেকেই 'ありません' (নেই) দিয়ে ভুল করে।"
+    },
+    {
+      "id": "p1_q17",
+      "part": 1,
+      "mondai": 3,
+      "num": 17,
+      "answer": 3,
+      "difficulty": "Medium",
+      "n5PassRate": 0.67,
+      "irt_a": 1.2,
+      "irt_b": -0.55,
+      "stem": "<ruby>雑誌<rt>ざっし</rt></ruby>は <ruby>全部<rt>ぜんぶ</rt></ruby>で ５（　　） あります。",
+      "opts": [
+        "まい",
+        "ほん",
+        "さつ",
+        "だい"
+      ],
+      "clue": "さつ",
+      "askedBn": "ম্যাগাজিন (雑誌) গুনতে কোন counter বসে?",
+      "explanationBn": "বই, নোটবুক, ম্যাগাজিন গুনতে '〜さつ (冊)' (৩ নম্বর) বসে। 'まい' পাতলা কাগজ/জামা, 'ほん' লম্বা জিনিস, 'だい' যন্ত্র/গাড়ি।"
+    },
+    {
+      "id": "p1_q18",
+      "part": 1,
+      "mondai": 3,
+      "num": 18,
+      "answer": 4,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.76,
+      "irt_a": 1.15,
+      "irt_b": -0.95,
+      "stem": "<ruby>十階<rt>じゅっかい</rt></ruby>まで <ruby>階段<rt>かいだん</rt></ruby>で <ruby>上<rt>あ</rt></ruby>がりましたから、とても （　　）。",
+      "opts": [
+        "はれました",
+        "わすれました",
+        "こまりました",
+        "つかれました"
+      ],
+      "clue": "つかれました",
+      "askedBn": "১০ তলা পর্যন্ত সিঁড়ি বেয়ে ওঠায় খুব কী লেগেছে?",
+      "explanationBn": "সিঁড়ি বেয়ে উঠলে মানুষ ক্লান্ত হয় — 'つかれました' (৪ নম্বর) সঠিক উত্তর।"
+    },
+    {
+      "id": "p1_q19",
+      "part": 1,
+      "mondai": 4,
+      "num": 19,
+      "answer": 4,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.73,
+      "irt_a": 1.15,
+      "irt_b": -0.8,
+      "stem": "<u>それは かるいです。</u>",
+      "opts": [
+        "それは おおきくありません。",
+        "それは ながくありません。",
+        "それは たかくありません。",
+        "それは おもくありません。"
+      ],
+      "clue": "おもくありません",
+      "askedBn": "'かるい' (হালকা)-এর সমার্থক বাক্য কোনটি?",
+      "explanationBn": "'かるい' (হালকা) = 'おもくありません' (ভারী নয় = ৪ নম্বর)।"
+    },
+    {
+      "id": "p1_q20",
+      "part": 1,
+      "mondai": 4,
+      "num": 20,
+      "answer": 1,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.78,
+      "irt_a": 1.15,
+      "irt_b": -1.05,
+      "stem": "<u>ちちは いま さんぽして います。</u>",
+      "opts": [
+        "ちちは いま あるいて います。",
+        "ちちは いま はしって います。",
+        "ちちは いま およいで います。",
+        "ちちは いま やすんで います。"
+      ],
+      "clue": "あるいて います",
+      "askedBn": "'さんぽしています' (হাঁটাহাঁটি করছে)-এর কাছাকাছি অর্থ কোনটি?",
+      "explanationBn": "'さんぽします' (বেড়ানো/হাঁটা) = 'あるいて います' (হাঁটছে = ১ নম্বর)।"
+    },
+    {
+      "id": "p1_q21",
+      "part": 1,
+      "mondai": 4,
+      "num": 21,
+      "answer": 3,
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.54,
+      "irt_a": 1.3,
+      "irt_b": 0.02,
+      "stem": "<u>わたしは ２にちまえに けっこんしました。</u>",
+      "opts": [
+        "わたしは きのう けっこんしました。",
+        "わたしは せんしゅう けっこんしました。",
+        "わたしは おととい けっこんしました。",
+        "わたしは ２しゅうかんまえに けっこんしました。"
+      ],
+      "clue": "おととい",
+      "askedBn": "'２にちまえ' (২ দিন আগে)-এর সমার্থক শব্দ কোনটি?",
+      "explanationBn": "২ দিন আগে = পরশু (গত) = 'おととい' (৩ নম্বর)। 'きのう' হলো ১ দিন আগে।"
+    },
+    {
+      "id": "p2_q1",
+      "part": 2,
+      "mondai": 1,
+      "num": 1,
+      "answer": 3,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.74,
+      "irt_a": 1.15,
+      "irt_b": -0.85,
+      "stem": "となりの <ruby>部屋<rt>へや</rt></ruby> （　　） <ruby>住<rt>す</rt></ruby>んでいる シンさんは <ruby>大学<rt>だいがく</rt></ruby>の <ruby>先生<rt>せんせい</rt></ruby>です。",
+      "opts": [
+        "で",
+        "を",
+        "に",
+        "へ"
+      ],
+      "clue": "に",
+      "askedBn": "'住んでいます' (বসবাস করে) ক্রিয়ার আগে স্থানের পর কোন পার্টিকেল বসে?",
+      "explanationBn": "বসবাস করার স্থান বোঝাতে সবসময় '〜に 住んでいます' (৩ নম্বর) বসে — 'で' নয়!"
+    },
+    {
+      "id": "p2_q2",
+      "part": 2,
+      "mondai": 1,
+      "num": 2,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.62,
+      "irt_a": 1.25,
+      "irt_b": -0.38,
+      "stem": "<ruby>銀行<rt>ぎんこう</rt></ruby>は <ruby>交差点<rt>こうさてん</rt></ruby> （　　） わたって、<ruby>右<rt>みぎ</rt></ruby>に あります。",
+      "opts": [
+        "に",
+        "で",
+        "が",
+        "を"
+      ],
+      "clue": "を",
+      "askedBn": "'わたる' (পার হওয়া) ক্রিয়ার আগে কোন পার্টিকেল বসে?",
+      "explanationBn": "রাস্তা, সেতু, মোড় (交差点) পার হওয়ার সময় '〜を わたって' (৪ নম্বর 'を') বসে।"
+    },
+    {
+      "id": "p2_q3",
+      "part": 2,
+      "mondai": 1,
+      "num": 3,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.64,
+      "irt_a": 1.2,
+      "irt_b": -0.45,
+      "stem": "<ruby>明日<rt>あした</rt></ruby>は ６<ruby>時<rt>じ</rt></ruby> （　　） です。",
+      "opts": [
+        "ごろに",
+        "だけに",
+        "しか",
+        "まで"
+      ],
+      "clue": "まで",
+      "askedBn": "'আগামীকাল ৬টা পর্যন্ত' বোঝাতে কোনটি সঠিক?",
+      "explanationBn": "'〜まで です' (৬টা পর্যন্ত = ৪ নম্বর) সঠিক। 'しか' হলে শেষে নেগেটিভ (〜ません) লাগত।"
+    },
+    {
+      "id": "p2_q4",
+      "part": 2,
+      "mondai": 1,
+      "num": 4,
+      "answer": 2,
+      "difficulty": "Easy",
+      "n5PassRate": 0.82,
+      "irt_a": 1.1,
+      "irt_b": -1.25,
+      "stem": "<ruby>田中<rt>たなか</rt></ruby>さんは <ruby>歌<rt>うた</rt></ruby> （　　） とても <ruby>上手<rt>じょうず</rt></ruby>です。",
+      "opts": [
+        "を",
+        "が",
+        "に",
+        "で"
+      ],
+      "clue": "が",
+      "askedBn": "'上手です' (দক্ষ) বিশেষণের আগে কোন পার্টিকেল বসে?",
+      "explanationBn": "'上手 / 下手 / 好き / 嫌い' এর আগে সবসময় 'が' (২ নম্বর) বসে।"
+    },
+    {
+      "id": "p2_q5",
+      "part": 2,
+      "mondai": 1,
+      "num": 5,
+      "answer": 1,
+      "difficulty": "Medium",
+      "n5PassRate": 0.6,
+      "irt_a": 1.25,
+      "irt_b": -0.3,
+      "stem": "ミルクを お<ruby>願<rt>ねが</rt></ruby>いします。<ruby>砂糖<rt>さとう</rt></ruby> （　　） <ruby>要<rt>い</rt></ruby>りません。",
+      "opts": [
+        "は",
+        "を",
+        "も",
+        "で"
+      ],
+      "clue": "は",
+      "askedBn": "'দুধ দিন, কিন্তু চিনি লাগবে না' — তুলনা/বৈপরীত্য বোঝাতে কোন পার্টিকেল বসে?",
+      "explanationBn": "দুধ লাগবে কিন্তু চিনি লাগবে না — এমন contrast বোঝাতে '砂糖は 要りません' (১ নম্বর 'は') বসে।"
+    },
+    {
+      "id": "p2_q6",
+      "part": 2,
+      "mondai": 1,
+      "num": 6,
+      "answer": 3,
+      "difficulty": "Easy",
+      "n5PassRate": 0.85,
+      "irt_a": 1.05,
+      "irt_b": -1.4,
+      "stem": "<ruby>旅行<rt>りょこう</rt></ruby>は （　　） でしたか。",
+      "opts": [
+        "どれ",
+        "どの",
+        "どう",
+        "どこ"
+      ],
+      "clue": "どう",
+      "askedBn": "'ভ্রমণ কেমন ছিল?' জিজ্ঞেস করতে কোন প্রশ্নবাচক শব্দ বসে?",
+      "explanationBn": "অবস্থা বা অভিজ্ঞতা 'কেমন ছিল?' জিজ্ঞেস করতে 'どう でしたか' (৩ নম্বর) বসে।"
+    },
+    {
+      "id": "p2_q7",
+      "part": 2,
+      "mondai": 1,
+      "num": 7,
+      "answer": 3,
+      "difficulty": "Medium",
+      "n5PassRate": 0.61,
+      "irt_a": 1.2,
+      "irt_b": -0.35,
+      "stem": "<ruby>私<rt>わたし</rt></ruby>は （　　） とき、ケーキや クッキーを <ruby>作<rt>つく</rt></ruby>ります。",
+      "opts": [
+        "ひま",
+        "ひまに",
+        "ひまな",
+        "ひまで"
+      ],
+      "clue": "ひまな",
+      "askedBn": "な-adjective 'ひま' এর সাথে 'とき' যোগ করলে কী রূপ হয়?",
+      "explanationBn": "'とき' (যখন) বিশেষ্যের আগে な-adjective বসলে 'な' যুক্ত হয় — তাই 'ひまな とき' (৩ নম্বর) সঠিক।"
+    },
+    {
+      "id": "p2_q8",
+      "part": 2,
+      "mondai": 1,
+      "num": 8,
+      "answer": 4,
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.53,
+      "irt_a": 1.3,
+      "irt_b": 0.05,
+      "stem": "<ruby>父<rt>ちち</rt></ruby>は あまり ビデオを （　　）。",
+      "opts": [
+        "<ruby>見<rt>み</rt></ruby>ます",
+        "<ruby>見<rt>み</rt></ruby>ました",
+        "<ruby>見<rt>み</rt></ruby>ませんでした",
+        "<ruby>見<rt>み</rt></ruby>ません"
+      ],
+      "clue": "見ません",
+      "askedBn": "'あまり' (খুব একটা ... না) এর সাথে ক্রিয়ার কোন রূপ বসে?",
+      "explanationBn": "অভ্যাসগত কাজ বোঝাতে বর্তমান নেগেটিভ '見ません' (৪ নম্বর) বসে। '見ませんでした' অতীত কাল।"
+    },
+    {
+      "id": "p2_q9",
+      "part": 2,
+      "mondai": 1,
+      "num": 9,
+      "answer": 2,
+      "difficulty": "Easy",
+      "n5PassRate": 0.86,
+      "irt_a": 1.05,
+      "irt_b": -1.45,
+      "stem": "A「<ruby>南<rt>みなみ</rt></ruby>さんは （　　）。」<br>B「はい、さくら<ruby>大学<rt>だいがく</rt></ruby>の １<ruby>年生<rt>ねんせい</rt></ruby>です。」",
+      "opts": [
+        "<ruby>大学生<rt>だいがくせい</rt></ruby>でしたか",
+        "<ruby>大学生<rt>だいがくせい</rt></ruby>ですか",
+        "<ruby>大学生<rt>だいがくせい</rt></ruby>ますか",
+        "<ruby>大学生<rt>だいがくせい</rt></ruby>ません"
+      ],
+      "clue": "大学生ですか",
+      "askedBn": "'মিনামি-সান কি বিশ্ববিদ্যালয়ের ছাত্র?' — সঠিক বাক্য কোনটি?",
+      "explanationBn": "বিশেষ্যের সাথে 'ですか' বসে, তাই '大学生ですか' (২ নম্বর)। 'ます/ません' শুধু verb-এর সাথে বসে।"
+    },
+    {
+      "id": "p2_q10",
+      "part": 2,
+      "mondai": 2,
+      "num": 10,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.6,
+      "irt_a": 1.25,
+      "irt_b": -0.3,
+      "stem": "<ruby>昨日<rt>きのう</rt></ruby> デパート ＿＿＿　★　＿＿＿ <ruby>買<rt>か</rt></ruby>いました。",
+      "opts": [
+        "を",
+        "かばん",
+        "で",
+        "<ruby>赤<rt>あか</rt></ruby>い"
+      ],
+      "clue": "で → 赤い → かばん → を",
+      "askedBn": "সঠিক ক্রম সাজিয়ে ★ চিহ্নে কোনটি বসবে?",
+      "explanationBn": "সঠিক বাক্য: 昨日 デパート [3 で] [★4 赤い] [2 かばん] [1 を] 買いました। তাই ★-এ ৪ নম্বর '赤い' বসবে।"
+    },
+    {
+      "id": "p2_q11",
+      "part": 2,
+      "mondai": 2,
+      "num": 11,
+      "answer": 3,
+      "difficulty": "Hard",
+      "n5PassRate": 0.43,
+      "irt_a": 1.4,
+      "irt_b": 0.45,
+      "stem": "A「テストは あさって ですか。」<br>B「いいえ、＿＿＿　＿＿＿　★　＿＿＿ です。」",
+      "opts": [
+        "<ruby>今日<rt>きょう</rt></ruby>",
+        "あさって",
+        "なくて",
+        "では"
+      ],
+      "clue": "あさって → では → なくて → 今日",
+      "askedBn": "'না, পরশু নয়, আজ।' — সাজালে ★ চিহ্নে কী বসবে?",
+      "explanationBn": "সঠিক বাক্য: いいえ、[2 あさって] [4 では] [★3 なくて] [1 今日] です। '〜ではなくて〜' প্যাটার্নটি N5-এ কঠিন ধরা হয়।"
+    },
+    {
+      "id": "p2_q12",
+      "part": 2,
+      "mondai": 2,
+      "num": 12,
+      "answer": 3,
+      "difficulty": "Medium",
+      "n5PassRate": 0.58,
+      "irt_a": 1.3,
+      "irt_b": -0.2,
+      "stem": "<ruby>私<rt>わたし</rt></ruby>は いつも ＿＿＿　＿＿＿　★　＿＿＿ います。",
+      "opts": [
+        "<ruby>聞<rt>き</rt></ruby>き",
+        "<ruby>散歩<rt>さんぽ</rt></ruby>して",
+        "ながら",
+        "<ruby>音楽<rt>おんがく</rt></ruby>を"
+      ],
+      "clue": "音楽を → 聞き → ながら → 散歩して",
+      "askedBn": "'গান শুনতে শুনতে হাঁটি' — ★ চিহ্নে কী বসবে?",
+      "explanationBn": "সঠিক বাক্য: 私は いつも [4 音楽を] [1 聞き] [★3 ながら] [2 散歩して] います। V-ます stem + ながら মানে একই সাথে দুটি কাজ করা।"
+    },
+    {
+      "id": "p2_q13",
+      "part": 2,
+      "mondai": 2,
+      "num": 13,
+      "answer": 1,
+      "difficulty": "Hard",
+      "n5PassRate": 0.46,
+      "irt_a": 1.35,
+      "irt_b": 0.32,
+      "stem": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>仕事<rt>しごと</rt></ruby> ＿＿＿　＿＿＿　★　＿＿＿ <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>に <ruby>行<rt>い</rt></ruby>きました。",
+      "opts": [
+        "<ruby>一人<rt>ひとり</rt></ruby>",
+        "が",
+        "<ruby>終<rt>お</rt></ruby>わってから",
+        "で"
+      ],
+      "clue": "が → 終わってから → 一人 → で",
+      "askedBn": "'কাজ শেষ হওয়ার পর একা সিনেমা দেখতে গেলাম' — ★-এ কী বসবে?",
+      "explanationBn": "সঠিক বাক্য: 今日は 仕事 [2 が] [3 終わってから] [★1 一人] [4 で] 映画を 見に 行きました। '一人で' (একা) এর আগে '一人' বসে।"
+    },
+    {
+      "id": "p2_q14",
+      "part": 2,
+      "mondai": 3,
+      "num": 14,
+      "answer": 3,
+      "difficulty": "Easy",
+      "n5PassRate": 0.83,
+      "irt_a": 1.1,
+      "irt_b": -1.3,
+      "passage": "<ruby>先週<rt>せんしゅう</rt></ruby>の <ruby>日曜日<rt>にちようび</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は <ruby>友達<rt>ともだち</rt></ruby> [ 14 ] いっしょに <ruby>動物園<rt>どうぶつえん</rt></ruby>へ [ 15 ]。<ruby>動物園<rt>どうぶつえん</rt></ruby>で いろいろな <ruby>動物<rt>どうぶつ</rt></ruby>を [ 16 ]。<ruby>天気<rt>てんき</rt></ruby>が とても よかった [ 17 ]、たくさん しゃしんを とりました。",
+      "stem": "[ 14 ] に 何を入れますか。",
+      "opts": [
+        "を",
+        "に",
+        "と",
+        "が"
+      ],
+      "clue": "友達 [ 14 ] いっしょに",
+      "askedBn": "'বন্ধুর সাথে একসাথে' — [14] শূন্যস্থানে কোন পার্টিকেল বসবে?",
+      "explanationBn": "কারো সাথে বোঝাতে '友達と いっしょに' (৩ নম্বর 'と') বসে।"
+    },
+    {
+      "id": "p2_q15",
+      "part": 2,
+      "mondai": 3,
+      "num": 15,
+      "answer": 4,
+      "difficulty": "Easy",
+      "n5PassRate": 0.81,
+      "irt_a": 1.1,
+      "irt_b": -1.2,
+      "passageRef": "p2_q14",
+      "stem": "[ 15 ] に 何を入れますか。",
+      "opts": [
+        "<ruby>来<rt>き</rt></ruby>ます",
+        "<ruby>来<rt>き</rt></ruby>ません",
+        "<ruby>来<rt>き</rt></ruby>ませんでした",
+        "<ruby>来<rt>き</rt></ruby>ました"
+      ],
+      "clue": "先週の 日曜日",
+      "askedBn": "'গত সপ্তাহের রবিবার চিড়িয়াখানায় গিয়েছিলাম/এসেছিলাম' — [15]-এ কী বসবে?",
+      "explanationBn": "'先週の日曜日' (গত রবিবার = অতীত কাল) এবং ইতিবাচক ঘটনা, তাই '来ました' (৪ নম্বর) সঠিক।"
+    },
+    {
+      "id": "p2_q16",
+      "part": 2,
+      "mondai": 3,
+      "num": 16,
+      "answer": 1,
+      "difficulty": "Easy",
+      "n5PassRate": 0.82,
+      "irt_a": 1.1,
+      "irt_b": -1.25,
+      "passageRef": "p2_q14",
+      "stem": "[ 16 ] に 何を入れますか。",
+      "opts": [
+        "<ruby>見<rt>み</rt></ruby>ました",
+        "<ruby>見<rt>み</rt></ruby>ます",
+        "<ruby>見<rt>み</rt></ruby>てください",
+        "<ruby>見<rt>み</rt></ruby>ましょう"
+      ],
+      "clue": "いろいろな 動物を [ 16 ]",
+      "askedBn": "'নানারকম প্রাণী দেখেছি' — [16]-এ কোন ক্রিয়া বসবে?",
+      "explanationBn": "অতীতের গল্প বর্ণনা হচ্ছে, তাই '見ました' (১ নম্বর) সঠিক।"
+    },
+    {
+      "id": "p2_q17",
+      "part": 2,
+      "mondai": 3,
+      "num": 17,
+      "answer": 2,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.75,
+      "irt_a": 1.15,
+      "irt_b": -0.9,
+      "passageRef": "p2_q14",
+      "stem": "[ 17 ] に 何を入れますか。",
+      "opts": [
+        "でも",
+        "だから",
+        "それから",
+        "しかし"
+      ],
+      "clue": "天気が とても よかった [ 17 ]、たくさん しゃしんを とりました。",
+      "askedBn": "'আবহাওয়া খুব ভালো ছিল, তাই অনেক ছবি তুলেছি' — [17]-এ কী বসবে?",
+      "explanationBn": "কারণ ও ফলাফল ('তাই/সেজন্য') বোঝাতে 'だから' (২ নম্বর) বসে। 'でも' ও 'しかし' মানে 'কিন্তু'।"
+    },
+    {
+      "id": "p2_q18",
+      "part": 2,
+      "mondai": 4,
+      "num": 18,
+      "answer": 3,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.77,
+      "irt_a": 1.15,
+      "irt_b": -1.0,
+      "passage": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>昼<rt>ひる</rt></ruby>ごはんに ピザを たくさん <ruby>食<rt>た</rt></ruby>べました。おなかが いっぱいですから、<ruby>晩<rt>ばん</rt></ruby>ごはんは あまり <ruby>食<rt>た</rt></ruby>べません。",
+      "stem": "どうして <ruby>晩<rt>ばん</rt></ruby>ごはんを あまり <ruby>食<rt>た</rt></ruby>べませんか。",
+      "opts": [
+        "<ruby>今日<rt>きょう</rt></ruby>、ピザを <ruby>買<rt>か</rt></ruby>いましたから",
+        "<ruby>今日<rt>きょう</rt></ruby>、ピザが ありませんから",
+        "<ruby>今日<rt>きょう</rt></ruby>、ピザを たくさん <ruby>食<rt>た</rt></ruby>べましたから",
+        "<ruby>今日<rt>きょう</rt></ruby>、<ruby>昼<rt>ひる</rt></ruby>ごはんを <ruby>食<rt>た</rt></ruby>べませんでしたから"
+      ],
+      "clue": "ピザを たくさん 食べました",
+      "askedBn": "কেন রাতের খাবার খুব একটা খাবে না?",
+      "explanationBn": "প্যাসেজে লেখা আছে 'আজ দুপুরে অনেক পিৎজা খেয়েছি, পেট ভরা' — তাই ৩ নম্বর 'ピザを たくさん 食べましたから' সঠিক।"
+    },
+    {
+      "id": "p2_q19",
+      "part": 2,
+      "mondai": 4,
+      "num": 19,
+      "answer": 2,
+      "difficulty": "Medium",
+      "n5PassRate": 0.66,
+      "irt_a": 1.2,
+      "irt_b": -0.5,
+      "passage": "<ruby>林<rt>はやし</rt></ruby>さんから メールが <ruby>来<rt>き</rt></ruby>ました。これから その メールを <ruby>読<rt>よ</rt></ruby>んで、<ruby>林<rt>はやし</rt></ruby>さんに <ruby>返事<rt>へんじ</rt></ruby>の メールを <ruby>出<rt>だ</rt></ruby>します。",
+      "stem": "この <ruby>人<rt>ひと</rt></ruby>は これから 何を しますか。",
+      "opts": [
+        "<ruby>林<rt>はやし</rt></ruby>さんに <ruby>電話<rt>でんわ</rt></ruby>を します",
+        "<ruby>林<rt>はやし</rt></ruby>さんの メールを <ruby>読<rt>よ</rt></ruby>んで、<ruby>林<rt>はやし</rt></ruby>さんに メールを します",
+        "<ruby>林<rt>はやし</rt></ruby>さんに <ruby>会<rt>あ</rt></ruby>いに <ruby>行<rt>い</rt></ruby>きます",
+        "<ruby>林<rt>はやし</rt></ruby>さんに <ruby>手紙<rt>てがみ</rt></ruby>を <ruby>書<rt>か</rt></ruby>きます"
+      ],
+      "clue": "その メールを 読んで、林さんに 返事の メールを 出します。",
+      "askedBn": "এই ব্যক্তিটি এখন থেকে কী করবেন?",
+      "explanationBn": "হায়াশি-সানের ইমেইল পড়ে তাকে উত্তর ইমেইল পাঠাবেন ('メールを出します' ≈ 'メールをします') — তাই ২ নম্বর সঠিক।"
+    },
+    {
+      "id": "p2_q20",
+      "part": 2,
+      "mondai": 5,
+      "num": 20,
+      "answer": 1,
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.76,
+      "irt_a": 1.15,
+      "irt_b": -0.95,
+      "passage": "<ruby>私<rt>わたし</rt></ruby>は かんじの <ruby>勉強<rt>べんきょう</rt></ruby>が <ruby>大好<rt>だいす</rt></ruby>きです。まいにち たくさんの かんじを おぼえます。でも、わからない かんじも たくさん あります。ですから、<ruby>先週<rt>せんしゅう</rt></ruby> <ruby>本屋<rt>ほんや</rt></ruby>で <ruby>日本人<rt>にほんじん</rt></ruby>の <ruby>子<rt>こ</rt></ruby>どもが <ruby>使<rt>つか</rt></ruby>う かんじの じしょを <ruby>買<rt>か</rt></ruby>いました。えが たくさん あって、とても わかりやすいです。",
+      "stem": "どうして この <ruby>人<rt>ひと</rt></ruby>は まいにち かんじを おぼえますか。",
+      "opts": [
+        "かんじが <ruby>好<rt>す</rt></ruby>きだから",
+        "テストが あるから",
+        "<ruby>先生<rt>せんせい</rt></ruby>に <ruby>言<rt>い</rt></ruby>われたから",
+        "<ruby>日本<rt>にほん</rt></ruby>の <ruby>本<rt>ほん</rt></ruby>を <ruby>書<rt>か</rt></ruby>きたいから"
+      ],
+      "clue": "かんじの 勉強が 大好きです。",
+      "askedBn": "এই ব্যক্তিটি কেন প্রতিদিন কানজি মুখস্থ করেন?",
+      "explanationBn": "প্যাসেজের প্রথম লাইনেই বলা আছে 'かんじの 勉強が 大好きです' (কানজি পড়া খুব পছন্দ করি) — তাই ১ নম্বর সঠিক।"
+    },
+    {
+      "id": "p2_q21",
+      "part": 2,
+      "mondai": 5,
+      "num": 21,
+      "answer": 4,
+      "difficulty": "Medium",
+      "n5PassRate": 0.68,
+      "irt_a": 1.2,
+      "irt_b": -0.58,
+      "passageRef": "p2_q20",
+      "stem": "この <ruby>人<rt>ひと</rt></ruby>は <ruby>先週<rt>せんしゅう</rt></ruby> 何を <ruby>買<rt>か</rt></ruby>いましたか。",
+      "opts": [
+        "<ruby>大人<rt>おとな</rt></ruby>が <ruby>使<rt>つか</rt></ruby>う かんじの じしょ",
+        "<ruby>英語<rt>えいご</rt></ruby>の じしょ",
+        "<ruby>子<rt>こ</rt></ruby>どもの <ruby>絵本<rt>えほん</rt></ruby>",
+        "<ruby>日本人<rt>にほんじん</rt></ruby>の <ruby>子<rt>こ</rt></ruby>どもが <ruby>使<rt>つか</rt></ruby>う かんじの じしょ"
+      ],
+      "clue": "日本人の 子どもが 使う かんじの じしょを 買いました。",
+      "askedBn": "এই ব্যক্তিটি গত সপ্তাহে কী কিনেছিলেন?",
+      "explanationBn": "প্যাসেজে স্পষ্ট লেখা আছে '日本人の 子どもが 使う かんじの じしょを 買いました' — তাই ৪ নম্বর সঠিক।"
+    },
+    {
+      "id": "p2_q22",
+      "part": 2,
+      "mondai": 6,
+      "num": 22,
+      "answer": 3,
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.5,
+      "irt_a": 1.35,
+      "irt_b": 0.15,
+      "passageHtml": "\n   <div style=\"font-weight:800;margin-bottom:6px\">【みどり<ruby>市<rt>し</rt></ruby>の <ruby>公園<rt>こうえん</rt></ruby>の おしらせ】</div>\n   <div style=\"font-size:13px;margin-bottom:8px\">みどり<ruby>市<rt>し</rt></ruby>には ５つの <ruby>大<rt>おお</rt></ruby>きな <ruby>公園<rt>こうえん</rt></ruby>が あります。スポーツを したい <ruby>人<rt>ひと</rt></ruby>は、<ruby>前<rt>まえ</rt></ruby>の <ruby>日<rt>ひ</rt></ruby>までに インターネットで よやくして ください。</div>\n   <table class=\"info-tbl\">\n     <tr><th><ruby>番号<rt>ばんごう</rt></ruby>・１<ruby>時間<rt>じかん</rt></ruby>の お<ruby>金<rt>かね</rt></ruby></th><th>できる スポーツ</th><th><ruby>使<rt>つか</rt></ruby>える <ruby>時間<rt>じかん</rt></ruby></th><th><ruby>公園<rt>こうえん</rt></ruby>の なまえ</th></tr>\n     <tr><td><b>A</b> (1,000円)</td><td>テニス・やきゅう</td><td>9:00〜17:00<br>(月よう日は やすみ)</td><td>きたこうえん</td></tr>\n     <tr><td><b>B</b> (1,500円)</td><td>サッカー・バスケットボール</td><td>8:00〜20:00<br>(水よう日は やすみ)</td><td>ひがしこうえん</td></tr>\n     <tr><td><b>C</b> (2,000円)</td><td>テニス・サッカー</td><td>9:00〜18:00<br>(土よう日・日よう日は やすみ)</td><td>にしこうえん</td></tr>\n     <tr><td><b>D</b> (2,500円)</td><td>テニス・サッカー</td><td>10:00〜15:00<br>(やすみは ありません)</td><td>さくらこうえん</td></tr>\n     <tr><td><b>E</b> (1,200円)</td><td>テニス・サッカー</td><td>17:00〜19:00<br>(火よう日は やすみ)</td><td>みなみこうえん</td></tr>\n   </table>\n   <div style=\"font-size:12px;margin-top:8px\"><b>【ちゅうい】</b><br>・<ruby>雨<rt>あめ</rt></ruby>の <ruby>日<rt>ひ</rt></ruby>は、どの <ruby>公園<rt>こうえん</rt></ruby>も <ruby>使<rt>つか</rt></ruby>う ことが できません。<br>・ラケットや ボールは じぶんで <ruby>持<rt>も</rt></ruby>って きて ください。<br>・<ruby>学生<rt>がくせい</rt></ruby>は、どの <ruby>公園<rt>こうえん</rt></ruby>も １<ruby>時間<rt>じかん</rt></ruby> 500<ruby>円<rt>えん</rt></ruby> やすく なります。</div>\n   ",
+      "stem": "<ruby>会社員<rt>かいしゃいん</rt></ruby>の タンさんは、<ruby>日曜日<rt>にちようび</rt></ruby>の 17:00から 19:00まで <ruby>友達<rt>ともだち</rt></ruby>と テニスか サッカーを したいです。１<ruby>時間<rt>じかん</rt></ruby>の お<ruby>金<rt>かね</rt></ruby>は 1,500<ruby>円<rt>えん</rt></ruby>より やすいところが いいです。タンさんは どの <ruby>公園<rt>こうえん</rt></ruby>を <ruby>使<rt>つか</rt></ruby>いますか。",
+      "opts": [
+        "A",
+        "B",
+        "E",
+        "D"
+      ],
+      "clue": "E (1,200円) | テニス・サッカー | 17:00〜19:00",
+      "askedBn": "কোম্পানির কর্মচারী তান-সান রবিবার ১৭:০০–১৯:০০ পর্যন্ত টেনিস/সকার খেলতে চান এবং ঘণ্টায় ১,৫০০ ইয়েনের কম খরচ চান — কোন পার্ক ব্যবহার করবেন?",
+      "explanationBn": "১) তান-সান 会社員 (ছাত্র নন, তাই ৫০০ ইয়েন ছাড় পাবেন না)। ২) সময় ১৭:০০–১৯:০০ হওয়ায় A (১৭:০০ পর্যন্ত) ও D (১৫:০০ পর্যন্ত) বাদ। ৩) রবিবার খোলা থাকতে হবে (C রবিবারে বন্ধ)। ৪) ১,৫০০ ইয়েনের কম ('より やすい' মানে ১,৫০০-এর চেয়ে কম, তাই B ১,৫০০ বাদ)। সব শর্ত মেনে চলে শুধু <b>E (1,200円, 17:00–19:00, মঙ্গলবার বন্ধ)</b> = ৩ নম্বর!"
+    }
+  ]
+};
+const LISTEN_URL = 'https://igkratox.github.io/jlpt-n5-2026-listening/';
+
+const $ = id => document.getElementById(id);
+const fmtTime = s => {
+  s = Math.max(0, Math.floor(s || 0));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+};
+
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+
+function computeIrt120(questions, answers) {
+  let raw = 0, p1Raw = 0, p2Raw = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === q.answer) {
+      raw++;
+      if (q.part === 1) p1Raw++;
+      else p2Raw++;
+    }
+  });
+  if (raw === 0) return { raw: 0, p1Raw: 0, p2Raw: 0, theta: -3.5, scaled: 0, percentile: 0.1, rank: 15200 };
+  if (raw === questions.length) return { raw, p1Raw, p2Raw, theta: 3.5, scaled: 120, percentile: 99.9, rank: 1 };
+
+  let theta = 0;
+  for (let iter = 0; iter < 25; iter++) {
+    let g = -theta, h = -1;
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i], u = answers[i] === q.answer ? 1 : 0;
+      const p = 1 / (1 + Math.exp(-q.irt_a * (theta - q.irt_b)));
+      g += q.irt_a * (u - p);
+      h -= q.irt_a * q.irt_a * p * (1 - p);
+    }
+    const step = g / h;
+    theta = Math.max(-3.5, Math.min(3.5, theta - step));
+    if (Math.abs(step) < 1e-4) break;
+  }
+
+  const scaled = Math.max(0, Math.min(120, Math.round(120 / (1 + Math.exp(-0.92 * (theta + 0.42))))));
+  const percentile = Math.max(0.1, Math.min(99.9, normCdf(theta) * 100));
+  const rank = Math.max(1, Math.min(15200, Math.round((1 - percentile / 100) * 15200)));
+  return { raw, p1Raw, p2Raw, theta, scaled, percentile, rank };
+}
+
+const INSTR_MAP = {
+  '1_1': '＿＿＿の ことばは ひらがなで どう かきますか。',
+  '1_2': '＿＿＿の ことばは どう かきますか。',
+  '1_3': '（　　）に 何を 入れますか。',
+  '1_4': '＿＿＿の 文と だいたい おなじ いみの 文が あります。',
+  '2_1': '（　　）に 何を 入れますか。',
+  '2_2': '★ に 入る ものは どれですか。',
+  '2_3': '文章の 意味を 考えて、14〜17に 何を 入れますか。',
+  '2_4': 'つぎの 文章を 読んで、質問に 答えて ください。',
+  '2_5': 'つぎの 文章を 読んで、質問に 答えて ください。',
+  '2_6': 'つぎの 案内を 見て、質問に 答えて ください。'
+};
+
+let state = {
+  name: 'Examinee',
+  idx: 0,
+  answers: Array(EXAM_DATA.questions.length).fill(null),
+  secondsLeft: 60 * 60,
+  timerId: null,
+  lastRes: null
+};
+
+function startExam() {
+  state.name = $('stuName').value.trim() || 'Examinee';
+  state.idx = 0;
+  state.answers.fill(null);
+  state.secondsLeft = EXAM_DATA.exam.durationMinutes * 60;
+
+  $('startView').classList.add('hide');
+  $('resultView').classList.add('hide');
+  $('askListenModal').classList.add('hide');
+  $('examView').classList.remove('hide');
+  $('topName').textContent = state.name;
+
+  clearInterval(state.timerId);
+  updateTimerUi();
+  state.timerId = setInterval(() => {
+    state.secondsLeft--;
+    updateTimerUi();
+    if (state.secondsLeft <= 0) openFinishPrompt();
+  }, 1000);
+  renderQuestion();
+}
+
+function updateTimerUi() {
+  $('timerBox').textContent = fmtTime(state.secondsLeft);
+  $('timerBox').classList.toggle('low', state.secondsLeft <= 300);
+}
+
+function getPassageHtml(q) {
+  if (q.passageHtml) return q.passageHtml;
+  if (q.passage) return q.passage;
+  if (q.passageRef) {
+    const ref = EXAM_DATA.questions.find(x => x.id === q.passageRef);
+    return ref ? (ref.passageHtml || ref.passage || '') : '';
+  }
+  return '';
+}
+
+function renderQuestion() {
+  const q = EXAM_DATA.questions[state.idx];
+  const pName = q.part === 1 ? 'Part 1 (文字・語彙)' : 'Part 2 (文法・読解)';
+  $('topProgress').textContent = `Q ${state.idx + 1} / ${EXAM_DATA.questions.length}`;
+  $('qPartTag').textContent = `${pName} · 問題${q.mondai}`;
+  $('qNumTag').textContent = `問題 ${q.num}`;
+  $('qInstr').textContent = INSTR_MAP[`${q.part}_${q.mondai}`] || '';
+
+  const pHtml = getPassageHtml(q);
+  if (pHtml) {
+    $('qPassage').innerHTML = pHtml;
+    $('qPassage').classList.remove('hide');
+  } else {
+    $('qPassage').classList.add('hide');
+  }
+
+  $('qStem').innerHTML = q.stem;
+  $('optsWrap').innerHTML = '';
+  q.opts.forEach((opt, idx) => {
+    const o = idx + 1;
+    const b = document.createElement('button');
+    b.className = 'opt-btn' + (state.answers[state.idx] === o ? ' sel' : '');
+    b.innerHTML = `<span class="opt-num">${o}</span><span>${opt}</span>`;
+    b.onclick = () => {
+      state.answers[state.idx] = o;
+      renderOptsOnly();
+      renderPalette();
+    };
+    $('optsWrap').appendChild(b);
+  });
+
+  $('prevBtn').disabled = state.idx === 0;
+  $('nextBtn').textContent = state.idx === EXAM_DATA.questions.length - 1 ? 'Finish Exam ✓' : 'Next →';
+  renderPalette();
+}
+
+function renderOptsOnly() {
+  const sel = state.answers[state.idx];
+  Array.from($('optsWrap').children).forEach((b, i) => b.classList.toggle('sel', sel === i + 1));
+}
+
+function renderPalette() {
+  $('paletteWrap').innerHTML = '';
+  EXAM_DATA.questions.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'pal-btn' + (i === state.idx ? ' cur' : '') + (state.answers[i] !== null ? ' ans' : '');
+    b.textContent = i + 1;
+    b.onclick = () => { state.idx = i; renderQuestion(); };
+    $('paletteWrap').appendChild(b);
+  });
+}
+
+$('prevBtn').onclick = () => { if (state.idx > 0) { state.idx--; renderQuestion(); } };
+$('nextBtn').onclick = () => {
+  if (state.idx < EXAM_DATA.questions.length - 1) { state.idx++; renderQuestion(); }
+  else openFinishPrompt();
+};
+$('finishBtn').onclick = () => {
+  const un = state.answers.filter(a => a === null).length;
+  if (un === 0 || confirm(`${un} question(s) are unanswered. Finish anyway?`)) openFinishPrompt();
+};
+
+function openFinishPrompt() {
+  clearInterval(state.timerId);
+  state.lastRes = computeIrt120(EXAM_DATA.questions, state.answers);
+  $('askListenModal').classList.remove('hide');
+}
+
+function goToListening() {
+  const r = state.lastRes || computeIrt120(EXAM_DATA.questions, state.answers);
+  const payload = {
+    name: state.name,
+    p1Raw: r.p1Raw,
+    p1Total: EXAM_DATA.exam.part1Count,
+    p2Raw: r.p2Raw,
+    p2Total: EXAM_DATA.exam.part2Count,
+    vgScaled: r.scaled,
+    vgTheta: +r.theta.toFixed(3)
+  };
+  const jsonStr = JSON.stringify(payload);
+  const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+  location.href = `${LISTEN_URL}#combined=${encodeURIComponent(b64)}`;
+}
+
+let reviewFilter = 'all';
+
+function applyClueHtml(text, clue) {
+  if (!clue || !text) return text;
+  return text.includes(clue) ? text.split(clue).join(`<mark class="ans-mark">${clue}</mark>`) : text;
+}
+
+function showVgResult() {
+  $('askListenModal').classList.add('hide');
+  $('examView').classList.add('hide');
+  $('resultView').classList.remove('hide');
+
+  const r = state.lastRes;
+  const passed = r.scaled >= 38;
+
+  $('resName').textContent = `Examinee: ${state.name}`;
+  $('resScaled').textContent = `${r.scaled} / 120`;
+  $('resStatus').textContent = passed ? '合格 PASS' : '不合格 FAIL';
+  $('resStatus').style.color = passed ? 'var(--ok)' : 'var(--bad)';
+  $('resRaw').textContent = `${r.raw} / ${EXAM_DATA.questions.length}`;
+  $('resRank').textContent = `#${r.rank.toLocaleString()} (Top ${(100 - r.percentile).toFixed(1)}%)`;
+  $('resP1').textContent = `${r.p1Raw} / ${EXAM_DATA.exam.part1Count}`;
+  $('resP2').textContent = `${r.p2Raw} / ${EXAM_DATA.exam.part2Count}`;
+  $('resSummaryNote').textContent =
+    `IRT Ability θ = ${r.theta.toFixed(2)} · Calibrated on 15,200 N5 examinees. ` +
+    (passed ? 'Part 1+2 sectional requirement (≥ 38/120) met!' : 'Below the 38/120 sectional pass mark.');
+
+  reviewFilter = 'all';
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const wrongCount = EXAM_DATA.questions.filter((q, i) => state.answers[i] !== q.answer).length;
+  $('filterAllBtn').textContent = `সবগুলো (${EXAM_DATA.questions.length})`;
+  $('filterWrongBtn').textContent = `শুধু ভুলগুলো (${wrongCount})`;
+  $('filterAllBtn').classList.toggle('active', reviewFilter === 'all');
+  $('filterWrongBtn').classList.toggle('active', reviewFilter === 'wrong');
+
+  const items = EXAM_DATA.questions
+    .map((q, i) => ({ q, i, ok: state.answers[i] === q.answer }))
+    .filter(x => reviewFilter === 'all' || !x.ok);
+
+  if (items.length === 0) {
+    $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 কোনো ভুল নেই! ৪৩/৪৩ সবগুলো সঠিক হয়েছে!</div>`;
+    return;
+  }
+
+  $('reviewList').innerHTML = items.map(({ q, i, ok }) => {
+    const u = state.answers[i];
+    const diffTag = q.difficulty.includes('Hard') ? 'bad' : (q.difficulty === 'Easy' ? 'ok' : 'warn');
+    const pHtml = getPassageHtml(q);
+    const hlPassage = pHtml ? applyClueHtml(pHtml, q.clue) : '';
+    const hlAnsOpt = `<mark class="ans-mark">${q.answer}: ${q.opts[q.answer - 1]}</mark>`;
+    return `<div class="rev-item ${ok ? 'ok' : 'bad'}">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <strong>Q${i + 1} (Part ${q.part} · 問題${q.mondai} - ${q.num})</strong>
+        <div class="row">
+          <span class="tag ${diffTag}">${q.difficulty} · ${Math.round(q.n5PassRate * 100)}% N5 Pass</span>
+          <span class="tag ${ok ? 'ok' : 'bad'}">${ok ? '✓ Correct' : '✕ Wrong'}</span>
+        </div>
+      </div>
+      <div style="font-size:13px;margin-bottom:4px"><strong>কী চেয়েছে:</strong> ${q.askedBn}</div>
+      <div style="font-size:13px;margin-bottom:6px">
+        Your Answer: <strong>${u ? `${u} (${q.opts[u - 1]})` : 'No Answer'}</strong> · Correct: ${hlAnsOpt}
+      </div>
+      <div class="script-box">
+        ${hlPassage ? `<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd)">${hlPassage}</div>` : ''}
+        <div><strong>প্রশ্ন:</strong> ${applyClueHtml(q.stem, q.clue)}</div>
+        <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--bd);color:#1e3a8a;font-weight:700">
+          বাংলা ব্যাখ্যা: <span style="font-weight:600;color:var(--tx)">${q.explanationBn}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('startBtn').onclick = startExam;
+$('goListenBtn').onclick = goToListening;
+$('lateListenBtn').onclick = goToListening;
+$('onlyVgBtn').onclick = showVgResult;
+$('filterAllBtn').onclick = () => { reviewFilter = 'all'; renderReviewList(); };
+$('filterWrongBtn').onclick = () => { reviewFilter = 'wrong'; renderReviewList(); };
+$('retryBtn').onclick = () => {
+  $('resultView').classList.add('hide');
+  $('startView').classList.remove('hide');
+};
+</script>
+</body>
+</html>
