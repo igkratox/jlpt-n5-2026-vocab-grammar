@@ -137,8 +137,8 @@ input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-r
     </div>
     <div class="grid2" style="margin-bottom:16px">
       <div class="stat-box">
-        <div class="stat-val">43 Qs</div>
-        <div class="stat-lbl">Part 1 (21) · Part 2 (22)</div>
+        <div class="stat-val">Part 1 → Part 2</div>
+        <div class="stat-lbl">P1: 21 Qs (20m) · P2: 22 Qs (40m)</div>
       </div>
       <div class="stat-box">
         <div class="stat-val">38 / 120</div>
@@ -184,7 +184,7 @@ input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-r
     </div>
 
     <div class="card">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px">Question Palette (問題一覧 — P1: 1–21 · P2: 22–43)</div>
+      <div id="paletteTitle" style="font-size:13px;font-weight:700;margin-bottom:8px">Part 1 Question Palette (1–21)</div>
       <div class="palette" id="paletteWrap"></div>
     </div>
   </div>
@@ -1252,32 +1252,55 @@ const INSTR_MAP = {
 
 let state = {
   name: 'Examinee',
+  part: 1,
   idx: 0,
   answers: Array(EXAM_DATA.questions.length).fill(null),
-  secondsLeft: 60 * 60,
+  secondsLeft: 20 * 60,
   timerId: null,
   lastRes: null
 };
 
+function partRange(part) {
+  const p1 = EXAM_DATA.exam.part1Count;
+  return part === 1 ? { start: 0, end: p1 } : { start: p1, end: EXAM_DATA.questions.length };
+}
+
+function startPartTimer(minutes) {
+  clearInterval(state.timerId);
+  state.secondsLeft = minutes * 60;
+  updateTimerUi();
+  state.timerId = setInterval(() => {
+    state.secondsLeft--;
+    updateTimerUi();
+    if (state.secondsLeft <= 0) {
+      if (state.part === 1) enterPart2();
+      else openFinishPrompt();
+    }
+  }, 1000);
+}
+
 function startExam() {
   state.name = $('stuName').value.trim() || 'Examinee';
+  state.part = 1;
   state.idx = 0;
   state.answers.fill(null);
-  state.secondsLeft = EXAM_DATA.exam.durationMinutes * 60;
 
   $('startView').classList.add('hide');
   $('resultView').classList.add('hide');
   $('askListenModal').classList.add('hide');
   $('examView').classList.remove('hide');
   $('topName').textContent = state.name;
+  $('finishBtn').textContent = 'Submit Part 1 →';
 
-  clearInterval(state.timerId);
-  updateTimerUi();
-  state.timerId = setInterval(() => {
-    state.secondsLeft--;
-    updateTimerUi();
-    if (state.secondsLeft <= 0) openFinishPrompt();
-  }, 1000);
+  startPartTimer(20);
+  renderQuestion();
+}
+
+function enterPart2() {
+  state.part = 2;
+  state.idx = EXAM_DATA.exam.part1Count;
+  $('finishBtn').textContent = 'Finish Part 2 ✓';
+  startPartTimer(40);
   renderQuestion();
 }
 
@@ -1298,11 +1321,17 @@ function getPassageHtml(q) {
 
 function renderQuestion() {
   const q = EXAM_DATA.questions[state.idx];
-  const pName = q.part === 1 ? 'Part 1 (文字・語彙)' : 'Part 2 (文法・読解)';
-  $('topProgress').textContent = `Q ${state.idx + 1} / ${EXAM_DATA.questions.length}`;
+  const { start, end } = partRange(state.part);
+  const localPos = state.idx - start + 1;
+  const partLen = end - start;
+  const pName = q.part === 1 ? 'Part 1 (文字・語彙 · 20分)' : 'Part 2 (文法・読解 · 40分)';
+  $('topProgress').textContent = `Part ${state.part} · Q ${localPos} / ${partLen}`;
   $('qPartTag').textContent = `${pName} · 問題${q.mondai}`;
   $('qNumTag').textContent = `問題 ${q.num}`;
   $('qInstr').textContent = INSTR_MAP[`${q.part}_${q.mondai}`] || '';
+  $('paletteTitle').textContent = state.part === 1
+    ? 'Part 1 Question Palette (1–21)'
+    : 'Part 2 Question Palette (1–22)';
 
   const pHtml = getPassageHtml(q);
   if (pHtml) {
@@ -1327,8 +1356,10 @@ function renderQuestion() {
     $('optsWrap').appendChild(b);
   });
 
-  $('prevBtn').disabled = state.idx === 0;
-  $('nextBtn').textContent = state.idx === EXAM_DATA.questions.length - 1 ? 'Finish Exam ✓' : 'Next →';
+  $('prevBtn').disabled = state.idx === start;
+  $('nextBtn').textContent = state.idx === end - 1
+    ? (state.part === 1 ? 'Submit Part 1 →' : 'Finish Part 2 ✓')
+    : 'Next →';
   renderPalette();
 }
 
@@ -1338,25 +1369,42 @@ function renderOptsOnly() {
 }
 
 function renderPalette() {
+  const { start, end } = partRange(state.part);
   $('paletteWrap').innerHTML = '';
-  EXAM_DATA.questions.forEach((q, i) => {
+  for (let i = start; i < end; i++) {
     const b = document.createElement('button');
     b.className = 'pal-btn' + (i === state.idx ? ' cur' : '') + (state.answers[i] !== null ? ' ans' : '');
-    b.textContent = i + 1;
+    b.textContent = i - start + 1;
     b.onclick = () => { state.idx = i; renderQuestion(); };
     $('paletteWrap').appendChild(b);
-  });
+  }
 }
 
-$('prevBtn').onclick = () => { if (state.idx > 0) { state.idx--; renderQuestion(); } };
+$('prevBtn').onclick = () => {
+  const { start } = partRange(state.part);
+  if (state.idx > start) { state.idx--; renderQuestion(); }
+};
 $('nextBtn').onclick = () => {
-  if (state.idx < EXAM_DATA.questions.length - 1) { state.idx++; renderQuestion(); }
-  else openFinishPrompt();
+  const { end } = partRange(state.part);
+  if (state.idx < end - 1) { state.idx++; renderQuestion(); }
+  else handlePartSubmit();
 };
-$('finishBtn').onclick = () => {
-  const un = state.answers.filter(a => a === null).length;
-  if (un === 0 || confirm(`${un} question(s) are unanswered. Finish anyway?`)) openFinishPrompt();
-};
+$('finishBtn').onclick = () => handlePartSubmit();
+
+function handlePartSubmit() {
+  const { start, end } = partRange(state.part);
+  let un = 0;
+  for (let i = start; i < end; i++) if (state.answers[i] === null) un++;
+  if (state.part === 1) {
+    if (un === 0 || confirm(`Part 1-এ ${un}টি প্রশ্ন বাকি আছে। Part 1 সাবমিট করে Part 2 (40 min) শুরু করবেন?`)) {
+      enterPart2();
+    }
+  } else {
+    if (un === 0 || confirm(`Part 2-এ ${un}টি প্রশ্ন বাকি আছে। পরীক্ষা শেষ করবেন?`)) {
+      openFinishPrompt();
+    }
+  }
+}
 
 function openFinishPrompt() {
   clearInterval(state.timerId);
