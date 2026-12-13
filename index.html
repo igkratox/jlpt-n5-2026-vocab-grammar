@@ -290,6 +290,12 @@ input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-r
     </div>
   </div>
 
+  <div class="no-print" style="margin:14px 0 18px;display:flex;justify-content:center">
+    <button type="button" id="donateDevBtn" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(22,163,74,.28);display:inline-flex;align-items:center;gap:8px">
+      <span>💚</span><span>Donate to Dev</span>
+    </button>
+  </div>
+
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <h3 style="margin:0;font-size:16px">Answer Review &amp; Explanations (解答・解説)</h3>
@@ -298,7 +304,23 @@ input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-r
         <button class="filter-btn" id="filterWrongBtn">শুধু ভুলগুলো (0)</button>
       </div>
     </div>
+    <div class="filter-bar no-print" id="sectionFilterBar" style="margin-bottom:12px">
+      <button class="filter-btn active" id="secAllBtn">All Parts</button>
+      <button class="filter-btn" id="secP1Btn">Part 1 (Vocab &amp; Kanji)</button>
+      <button class="filter-btn" id="secP2Btn">Part 2 (Grammar &amp; Reading)</button>
+    </div>
     <div id="reviewList"></div>
+  </div>
+</div>
+
+<!-- DONATE MODAL -->
+<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev">
+  <div class="modal" style="max-width:680px;width:96%;padding:12px;background:#0f172a;border:1px solid #1e293b">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px">
+      <strong style="color:#fff;font-size:15px">💚 Support the Developer</strong>
+      <button type="button" class="btn sec" id="closeDonateBtn" style="padding:6px 12px;font-size:12px">Close ✕</button>
+    </div>
+    <iframe id="donateFrame" title="Donate to Dev" style="width:100%;height:680px;border:none;border-radius:12px;background:transparent"></iframe>
   </div>
 </div>
 
@@ -1230,7 +1252,13 @@ const EXAM_DATA = {
     }
   ]
 };
-const LISTEN_URL = 'https://igkratox.github.io/jlpt-n5-2026-listening/';
+const IS_LOCAL_HOST = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const LISTEN_URL = IS_LOCAL_HOST
+  ? '../jlpt-n5-2026-listening/index.html'
+  : 'https://igkratox.github.io/jlpt-n5-2026-listening/';
+const DONATION_HUB_URL = IS_LOCAL_HOST
+  ? 'http://localhost:3000'
+  : 'https://YOUR-DONATION-HUB.vercel.app';
 
 const $ = id => document.getElementById(id);
 const fmtTime = s => {
@@ -1523,7 +1551,8 @@ function goToListening() {
     p2Raw: r.p2Raw,
     p2Total: EXAM_DATA.exam.part2Count,
     vgScaled: r.scaled,
-    vgTheta: +r.theta.toFixed(3)
+    vgTheta: +r.theta.toFixed(3),
+    vgAnswers: state.answers.slice()
   };
   const jsonStr = JSON.stringify(payload);
   const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -1531,6 +1560,7 @@ function goToListening() {
 }
 
 let reviewFilter = 'all';
+let reviewSection = 'all';
 
 function applyClueHtml(text, clue) {
   if (!clue || !text) return text;
@@ -1573,6 +1603,7 @@ function showVgResult(skipSave) {
     (passed ? 'Part 1+2 sectional requirement (≥ 38/120) met!' : 'Below the 38/120 sectional pass mark.');
 
   reviewFilter = 'all';
+  reviewSection = 'all';
   renderReviewList();
 }
 
@@ -1585,12 +1616,27 @@ function renderReviewList() {
   $('filterAllBtn').setAttribute('aria-pressed', String(reviewFilter === 'all'));
   $('filterWrongBtn').setAttribute('aria-pressed', String(reviewFilter === 'wrong'));
 
-  const items = EXAM_DATA.questions
+  const baseItems = EXAM_DATA.questions
     .map((q, i) => ({ q, i, ok: state.answers[i] === q.answer }))
     .filter(x => reviewFilter === 'all' || !x.ok);
 
+  const p1Count = baseItems.filter(x => x.q.part === 1).length;
+  const p2Count = baseItems.filter(x => x.q.part === 2).length;
+  $('secAllBtn').textContent = `All (${baseItems.length})`;
+  $('secP1Btn').textContent = `Part 1 (${p1Count})`;
+  $('secP2Btn').textContent = `Part 2 (${p2Count})`;
+  $('secAllBtn').classList.toggle('active', reviewSection === 'all');
+  $('secP1Btn').classList.toggle('active', reviewSection === 'part1');
+  $('secP2Btn').classList.toggle('active', reviewSection === 'part2');
+
+  const items = baseItems.filter(x =>
+    reviewSection === 'all' ||
+    (reviewSection === 'part1' && x.q.part === 1) ||
+    (reviewSection === 'part2' && x.q.part === 2)
+  );
+
   if (items.length === 0) {
-    $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 কোনো ভুল নেই! ৪৩/৪৩ সবগুলো সঠিক হয়েছে!</div>`;
+    $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 এই সেকশনে কোনো ভুল নেই!</div>`;
     return;
   }
 
@@ -1629,6 +1675,27 @@ $('lateListenBtn').onclick = goToListening;
 $('onlyVgBtn').onclick = () => showVgResult(false);
 $('filterAllBtn').onclick = () => { reviewFilter = 'all'; renderReviewList(); };
 $('filterWrongBtn').onclick = () => { reviewFilter = 'wrong'; renderReviewList(); };
+$('secAllBtn').onclick = () => { reviewSection = 'all'; renderReviewList(); };
+$('secP1Btn').onclick = () => { reviewSection = 'part1'; renderReviewList(); };
+$('secP2Btn').onclick = () => { reviewSection = 'part2'; renderReviewList(); };
+$('donateDevBtn').onclick = () => {
+  const params = new URLSearchParams({
+    project: 'jlpt-n5-2026',
+    name: 'JLPT N5 Mock 2026',
+    user_name: state.name || ''
+  });
+  $('donateFrame').src = `${DONATION_HUB_URL}/embed?${params.toString()}`;
+  $('donateModal').classList.remove('hide');
+};
+$('closeDonateBtn').onclick = () => $('donateModal').classList.add('hide');
+$('donateModal').onclick = e => {
+  if (e.target === $('donateModal')) $('donateModal').classList.add('hide');
+};
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'donation-hub-resize' && e.data.projectId === 'jlpt-n5-2026') {
+    $('donateFrame').style.height = Math.max(520, Number(e.data.height) + 12) + 'px';
+  }
+});
 $('retryBtn').onclick = () => {
   saveStorage({ phase: 'start' });
   $('resultView').classList.add('hide');
